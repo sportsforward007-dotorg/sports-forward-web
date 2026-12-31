@@ -138,7 +138,7 @@ const FundraisersPage = () => {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="relative py-16 px-6 overflow-hidden bg-brand-green">
+      <section className="relative page-banner px-6 overflow-hidden bg-brand-green">
         <div className="relative z-10 max-w-5xl mx-auto text-center">
           <div className="mb-6 inline-flex items-center gap-2 px-4 py-2 bg-white/15 text-white rounded-full border border-white/30">
             <Heart className="w-4 h-4" />

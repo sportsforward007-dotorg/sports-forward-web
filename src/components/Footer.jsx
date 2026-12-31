@@ -10,9 +10,9 @@ const Footer = () => {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <img
-                src="/images/Fundraisers/sports-forward-icon.png"
-                alt=""
-                className="w-12 h-12"
+                src="/images/Fundraisers/sports-forward-footer.png"
+                alt="Sports Forward logo"
+                style={{ height: 72 }}
               />
               <div>
                 <h3 className="text-white font-bold text-lg">Sports Forward</h3>

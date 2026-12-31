@@ -40,7 +40,7 @@ const TeamPage = () => {
     <div className="min-h-screen bg-brand-bg">
       {/* Hero Section */}
       <Navigation />
-      <section className="relative py-24 px-6 overflow-hidden bg-brand-green">
+      <section className="relative page-banner px-6 overflow-hidden bg-brand-green">
         
         <div className="relative z-10 max-w-7xl mx-auto text-center">
           <div className="flex items-center justify-center gap-3 mb-6">
@@ -63,7 +63,7 @@ const TeamPage = () => {
             {team.map((member, idx) => (
               <div
                 key={idx}
-                className="group relative brand-card overflow-hidden hover:shadow-lg transition-all duration-500"
+                className="group relative brand-card hover:shadow-lg transition-all duration-500"
                 onMouseEnter={() => setHoveredMember(idx)}
                 onMouseLeave={() => setHoveredMember(null)}
               >
@@ -91,7 +91,7 @@ const TeamPage = () => {
                   </div>
 
                   <div className={`mb-6 transition-all duration-300 ${
-                    hoveredMember === idx ? 'max-h-64 overflow-y-auto' : 'max-h-32 overflow-hidden'
+                    hoveredMember === idx ? 'max-h-[600px] overflow-y-auto' : 'max-h-32 overflow-hidden'
                   }`}>
                     <p className="text-brand-muted leading-relaxed text-sm pr-2">
                       {member.bio}
@@ -100,13 +100,32 @@ const TeamPage = () => {
 
                   {/* Social Links */}
                   <div className="flex gap-3">
-                    <button className="btn-secondary flex-1 px-4 py-2 text-sm">
+                    <button
+                      className="btn-secondary flex-1 px-4 py-2 text-sm"
+                      onClick={(e) => e.stopPropagation()}
+                    >
                       <Mail className="w-4 h-4" />
                       Contact
                     </button>
-                    <button className="btn-secondary px-4 py-2">
-                      <Linkedin className="w-4 h-4" />
-                    </button>
+                    {idx === 0 ? (
+                      <a
+                        href="https://www.linkedin.com/in/paarth-sharma-11a3a6404/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Paarth Sharma on LinkedIn"
+                        className="btn-secondary px-4 py-2"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <Linkedin className="w-4 h-4" />
+                      </a>
+                    ) : (
+                      <button
+                        className="btn-secondary px-4 py-2"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <Linkedin className="w-4 h-4" />
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>

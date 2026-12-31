@@ -107,7 +107,7 @@ const ProjectsPage = () => {
     <div className="min-h-screen bg-brand-bg">
       {/* Header */}
       <Navigation />
-      <section className="relative py-24 px-6 overflow-hidden bg-brand-green">
+      <section className="relative page-banner px-6 overflow-hidden bg-brand-green">
         <div className="relative z-10 max-w-7xl mx-auto text-center">
           <h1 className="text-5xl md:text-7xl font-bold mb-6 text-white">
             Our Projects

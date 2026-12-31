@@ -46,4 +46,19 @@ body {
   .brand-link {
     @apply text-brand-green hover:underline;
   }
+
+  /* Shared page banner: top padding accounts for fixed header (80px) + extra space,
+     bottom padding for equal green space above/below content,
+     margin-bottom for gap to next section. */
+  .page-banner {
+    padding-top: calc(5rem + 4rem); /* 144px = header 80px + 64px */
+    padding-bottom: 4rem; /* 64px */
+    margin-bottom: 3rem; /* 48px */
+  }
+  @media (max-width: 768px) {
+    .page-banner {
+      padding-top: calc(5rem + 2.5rem); /* 120px = header 80px + 40px */
+      padding-bottom: 2.5rem; /* 40px */
+    }
+  }
 }

@@ -42,7 +42,7 @@ const StoryPage = () => {
       </div>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden bg-brand-green">
+      <section className="relative page-banner px-6 overflow-hidden bg-brand-green">
         <div className="relative z-10 max-w-5xl mx-auto text-center">
           <div className="mb-8">
             <div className="inline-flex items-center gap-3 px-6 py-3 bg-white/15 border border-white/30 rounded-full">
