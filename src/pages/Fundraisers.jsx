@@ -1,11 +1,77 @@
 ﻿import React from 'react';
-import { Calendar, Clock, MapPin, Users, Heart, ArrowRight } from 'lucide-react';
+import { Calendar, Clock, MapPin, Users, Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
+import FundraiserCard from '../components/FundraiserCard';
+import FundraiserVideo from '../components/FundraiserVideo';
+import FundraiserGallery from '../components/FundraiserGallery';
 
 const FundraisersPage = () => {
-  const photos = [
+  const pickleballMainPhoto = {
+    src: '/images/Fundraisers/pickleball-main.jpg',
+    alt: 'Players and organizers cheering together with Sports Forward signs'
+  };
+
+  const pickleballPhotos = [
+    {
+      src: '/images/Fundraisers/pickleball-1.jpg',
+      alt: 'A player serving during a doubles pickleball match'
+    },
+    {
+      src: '/images/Fundraisers/pickleball-2.jpg',
+      alt: 'Four smiling players holding pickleball paddles'
+    },
+    {
+      src: '/images/Fundraisers/pickleball-3.jpg',
+      alt: 'A player lunging for the ball while others watch from behind the fence'
+    },
+    {
+      src: '/images/Fundraisers/pickleball-4.jpg',
+      alt: 'Four players posing with paddles and a pickleball'
+    },
+    {
+      src: '/images/Fundraisers/pickleball-5.jpg',
+      alt: 'Three people holding a small potted tree with a Sports Forward sign'
+    },
+    {
+      src: '/images/Fundraisers/pickleball-6.jpg',
+      alt: 'Three people smiling with a potted tree and a Sports Forward sign'
+    },
+    {
+      src: '/images/Fundraisers/pickleball-7.jpg',
+      alt: 'A doubles match on an indoor pickleball court, seen from above'
+    },
+    {
+      src: '/images/Fundraisers/pickleball-8.jpg',
+      alt: 'Five people posing with two potted trees and Sports Forward signs'
+    }
+  ];
+
+  const pickleballEventDetails = [
+    {
+      icon: Calendar,
+      label: 'Date',
+      value: 'December 6, 2026'
+    },
+    {
+      icon: Clock,
+      label: 'Time',
+      value: '10:00 AM - 1:00 PM'
+    },
+    {
+      icon: MapPin,
+      label: 'Location',
+      value: 'Santa Clara, CA'
+    },
+    {
+      icon: Users,
+      label: 'Teams',
+      value: '6 couples'
+    }
+  ];
+
+  const yogaPhotos = [
     {
       src: '/images/Fundraisers/IMG_0023.jpeg',
       alt: 'Community yoga session at Chaat Bhavan Field'
@@ -20,7 +86,9 @@ const FundraisersPage = () => {
     }
   ];
 
-  const eventDetails = [
+  const yogaMainPhoto = yogaPhotos[0];
+
+  const yogaEventDetails = [
     {
       icon: Calendar,
       label: 'Date',
@@ -53,7 +121,7 @@ const FundraisersPage = () => {
         <div className="relative z-10 max-w-5xl mx-auto text-center">
           <div className="mb-6 inline-flex items-center gap-2 px-4 py-2 bg-orange-500/20 text-orange-300 rounded-full border border-orange-500/30">
             <Heart className="w-4 h-4" />
-            <span className="text-sm font-semibold">Family Yoga Day</span>
+            <span className="text-sm font-semibold">Past Fundraisers</span>
           </div>
           <h1 className="text-5xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-teal-300 via-white to-orange-300 bg-clip-text text-transparent">
             Fundraisers
@@ -65,81 +133,45 @@ const FundraisersPage = () => {
         </div>
       </section>
 
-      {/* Featured Fundraiser */}
+      {/* Couples Pickleball for a Cause */}
       <section className="py-12 px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl overflow-hidden">
-            {/* Large hero photo */}
-            <div className="aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden">
-              <img
-                src={photos[0].src}
-                alt={photos[0].alt}
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            <div className="p-8 md:p-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                Community Yoga for a Cause
-              </h2>
-
-              <div className="grid sm:grid-cols-2 gap-4 mb-8">
-                {eventDetails.map((detail, idx) => {
-                  const Icon = detail.icon;
-                  return (
-                    <div key={idx} className="flex items-center gap-4 p-4 bg-white/5 rounded-xl border border-white/10">
-                      <div className="w-12 h-12 bg-teal-500/20 rounded-full flex items-center justify-center flex-shrink-0">
-                        <Icon className="w-6 h-6 text-teal-400" />
-                      </div>
-                      <div>
-                        <p className="text-sm text-gray-400">{detail.label}</p>
-                        <p className="text-white font-semibold">{detail.value}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <p className="text-lg text-gray-300 leading-relaxed mb-8">
-                Join us for a morning of wellness, reflection, and giving — every dollar
-                raised goes toward establishing sports programs in underserved schools.
-              </p>
-
-              <Link
-                to="/donations"
-                className="w-full md:w-auto inline-flex px-8 py-3 bg-gradient-to-r from-teal-500 to-orange-500 rounded-full text-white font-semibold hover:shadow-lg hover:shadow-teal-500/50 transition-all duration-300 hover:scale-105 items-center justify-center gap-2"
-              >
-                Support This Cause
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-            </div>
-          </div>
+          <FundraiserCard
+            mainPhoto={pickleballMainPhoto}
+            mainPhotoMode="natural"
+            title="Couples Pickleball for a Cause"
+            eventDetails={pickleballEventDetails}
+            description="Six couples, all parents, teamed up at a newly opened pickleball facility for a morning of friendly competition and giving. Every donation goes directly toward helping kids in underprivileged communities play sports."
+            ctaTo="/donations"
+            ctaText="Support This Cause"
+          />
         </div>
       </section>
 
-      {/* Photo Gallery */}
+      <FundraiserVideo
+        src="/images/Fundraisers/pickleball-video.mp4"
+        poster="/images/Fundraisers/pickleball-video-poster.jpg"
+        label="Overhead view of a doubles pickleball rally"
+      />
+
+      <FundraiserGallery title="Couples Pickleball for a Cause Gallery" photos={pickleballPhotos} />
+
+      {/* Community Yoga for a Cause */}
       <section className="py-12 px-6">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold text-white mb-6 text-center">
-            Event Gallery
-          </h2>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {photos.map((photo, idx) => (
-              <div key={idx} className="group relative rounded-3xl overflow-hidden aspect-[4/3] hover:scale-[1.02] transition-transform duration-300">
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  className="w-full h-full object-cover rounded-3xl group-hover:rounded-2xl transition-all duration-300"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                  <p className="text-white font-semibold">{photo.alt}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <FundraiserCard
+            mainPhoto={yogaMainPhoto}
+            mainPhotoMode="cover"
+            title="Community Yoga for a Cause"
+            eventDetails={yogaEventDetails}
+            description="Join us for a morning of wellness, reflection, and giving — every dollar raised goes toward establishing sports programs in underserved schools."
+            ctaTo="/donations"
+            ctaText="Support This Cause"
+          />
         </div>
       </section>
+
+      <FundraiserGallery title="Community Yoga for a Cause Gallery" photos={yogaPhotos} />
 
       {/* CTA Section */}
       <section className="py-16 px-6">
