@@ -16,35 +16,43 @@ const FundraisersPage = () => {
   const pickleballPhotos = [
     {
       src: '/images/Fundraisers/pickleball-1.jpg',
-      alt: 'A player serving during a doubles pickleball match'
+      alt: 'A player serving during a doubles pickleball match',
+      caption: 'Serving it up'
     },
     {
       src: '/images/Fundraisers/pickleball-2.jpg',
-      alt: 'Four smiling players holding pickleball paddles'
+      alt: 'Four smiling players holding pickleball paddles',
+      caption: 'All smiles with paddles in hand'
     },
     {
       src: '/images/Fundraisers/pickleball-3.jpg',
-      alt: 'A player lunging for the ball while others watch from behind the fence'
+      alt: 'A player lunging for the ball while others watch from behind the fence',
+      caption: 'Going all out for the ball'
     },
     {
       src: '/images/Fundraisers/pickleball-4.jpg',
-      alt: 'Four players posing with paddles and a pickleball'
+      alt: 'Four players posing with paddles and a pickleball',
+      caption: 'Ready to play'
     },
     {
       src: '/images/Fundraisers/pickleball-5.jpg',
-      alt: 'Three people holding a small potted tree with a Sports Forward sign'
+      alt: 'The winning couple holding a small potted tree with a Sports Forward sign, standing with an organizer',
+      caption: 'Our tournament winners!'
     },
     {
       src: '/images/Fundraisers/pickleball-6.jpg',
-      alt: 'Three people smiling with a potted tree and a Sports Forward sign'
+      alt: 'The other finalist couple holding a small potted tree with a Sports Forward sign, standing with an organizer',
+      caption: 'Our tournament finalists'
     },
     {
       src: '/images/Fundraisers/pickleball-7.jpg',
-      alt: 'A doubles match on an indoor pickleball court, seen from above'
+      alt: 'A doubles match on an indoor pickleball court, seen from above',
+      caption: 'Doubles action from above'
     },
     {
       src: '/images/Fundraisers/pickleball-8.jpg',
-      alt: 'Five people posing with two potted trees and Sports Forward signs'
+      alt: 'Both finalist couples holding potted trees with Sports Forward signs, standing with an organizer',
+      caption: 'Our two finalist couples, including the winners'
     }
   ];
 
