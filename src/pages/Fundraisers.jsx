@@ -1,5 +1,5 @@
 ﻿import React from 'react';
-import { Calendar, Clock, MapPin, Users, Heart } from 'lucide-react';
+import { Calendar, Clock, MapPin, Users, Heart, DollarSign } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
@@ -76,6 +76,12 @@ const FundraisersPage = () => {
       icon: Users,
       label: 'Teams',
       value: '6 couples'
+    },
+    {
+      icon: DollarSign,
+      label: 'Raised',
+      value: '$2,000',
+      fullWidth: true
     }
   ];
 
@@ -116,6 +122,12 @@ const FundraisersPage = () => {
       icon: Users,
       label: 'Partner',
       value: 'Isha Foundation'
+    },
+    {
+      icon: DollarSign,
+      label: 'Raised',
+      value: '$3,000',
+      fullWidth: true
     }
   ];
 

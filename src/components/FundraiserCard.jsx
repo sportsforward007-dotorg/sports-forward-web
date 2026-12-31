@@ -45,7 +45,10 @@ const FundraiserCard = ({
           {eventDetails.map((detail, idx) => {
             const Icon = detail.icon;
             return (
-              <div key={idx} className="flex items-center gap-4 p-4 bg-white/5 rounded-xl border border-white/10">
+              <div
+                key={idx}
+                className={`flex items-center gap-4 p-4 bg-white/5 rounded-xl border border-white/10${detail.fullWidth ? ' sm:col-span-2' : ''}`}
+              >
                 <div className="w-12 h-12 bg-teal-500/20 rounded-full flex items-center justify-center flex-shrink-0">
                   <Icon className="w-6 h-6 text-teal-400" />
                 </div>
