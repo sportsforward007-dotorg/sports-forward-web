@@ -61,12 +61,12 @@ const FundraiserVideo = ({ src, poster, label }) => {
             type="button"
             onClick={togglePlayback}
             aria-label={isPlaying ? `Pause: ${label}` : `Play: ${label}`}
-            className="absolute bottom-4 right-4 w-12 h-12 flex items-center justify-center bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white/20 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-teal-400"
+            className="absolute bottom-4 right-4 w-14 h-14 flex items-center justify-center bg-brand-orange text-brand-navy rounded-full shadow-brand hover:bg-brand-orange-hover transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
           >
             {isPlaying ? (
-              <Pause className="w-5 h-5" />
+              <Pause className="w-6 h-6" />
             ) : (
-              <Play className="w-5 h-5 ml-0.5" />
+              <Play className="w-6 h-6 ml-0.5" />
             )}
           </button>
         </div>

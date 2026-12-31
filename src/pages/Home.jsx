@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom'; // NEW: Import Link
-import { Heart, Target, Users, ArrowRight, PlayCircle, ChevronDown } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Heart, Target } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 
@@ -10,14 +10,7 @@ const HomePage = () => {
     document.title = 'Home - Sports Forward';
   }, []);
 
-  const [scrollY, setScrollY] = useState(0);
   const [stats, setStats] = useState({ projects: 0, children: 0, equipment: 0, states: 0 });
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     const animateStats = () => {
@@ -59,63 +52,78 @@ const HomePage = () => {
     return () => observer.disconnect();
   }, []);
 
+  const latestEvents = [
+    {
+      title: 'Couples Pickleball for a Cause',
+      date: 'December 6, 2026',
+      image: '/images/Fundraisers/pickleball-main.jpg',
+      alt: 'Players and organizers cheering together with Sports Forward signs'
+    },
+    {
+      title: 'Community Yoga for a Cause',
+      date: 'August 8, 2026',
+      image: '/images/Fundraisers/IMG_0023.jpeg',
+      alt: 'Community yoga session at Chaat Bhavan Field'
+    }
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-teal-900 to-slate-900">
+    <div className="min-h-screen bg-brand-bg">
       <Navigation />
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
-        <div 
-          className="absolute inset-0 bg-gradient-to-br from-teal-600/20 to-orange-600/20"
-          style={{ transform: `translateY(${scrollY * 0.5}px)` }}
-        />
-        
-        {/* Animated Background Circles */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
-        </div>
+      <section className="relative overflow-hidden bg-brand-green pt-32 pb-20 px-6">
+        {/* Faint sports field lines, decorative only */}
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          className="absolute inset-0 w-full h-full"
+          viewBox="0 0 1200 600"
+          preserveAspectRatio="none"
+        >
+          <g stroke="#FFFFFF" strokeWidth="2" fill="none" opacity="0.13">
+            <line x1="600" y1="0" x2="600" y2="600" />
+            <circle cx="600" cy="300" r="90" />
+            <rect x="0" y="180" width="160" height="240" />
+            <rect x="1040" y="180" width="160" height="240" />
+            <rect x="0" y="0" width="1200" height="600" />
+          </g>
+        </svg>
 
-        {/* Hero Content */}
-        <div className="relative z-10 text-center px-6 max-w-5xl">
-          <div className="mb-8 inline-block">
-            <div className="w-32 h-32 mx-auto bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 shadow-2xl">
-              <div className="w-24 h-24 bg-gradient-to-br from-teal-400 to-orange-400 rounded-full flex items-center justify-center">
-                <span className="text-4xl">🏆</span>
-              </div>
+        <div className="relative z-10 max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+          {/* Left: heading, copy, buttons */}
+          <div className="text-center md:text-left order-1">
+            <h1 className="text-5xl md:text-6xl font-bold mb-6 text-white">
+              Every Child Deserves a <span className="text-brand-yellow">Chance to Play</span>
+            </h1>
+            <p className="text-lg md:text-xl text-brand-on-dark mb-10 max-w-xl mx-auto md:mx-0">
+              Empowering underprivileged children across India through sports, one community at a time
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start items-center">
+              <Link to="/donations" className="btn-donate">
+                <Heart className="w-5 h-5" />
+                Donate Now
+              </Link>
+              <Link to="/projects" className="btn-secondary-on-dark">
+                <Target className="w-5 h-5" />
+                View Projects
+              </Link>
             </div>
           </div>
-          
-          <h1 className="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-teal-300 via-white to-orange-300 bg-clip-text text-transparent animate-fade-in">
-            Sports Forward
-          </h1>
-          
-          <p className="text-2xl md:text-3xl text-gray-200 mb-4 font-light">
-            Every Child Deserves a Chance to Play
-          </p>
-          
-          <p className="text-lg md:text-xl text-gray-400 mb-12 max-w-3xl mx-auto">
-            Empowering underprivileged children across India through sports, one community at a time
-          </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            {/* FIX: Changed <a> to <Link> */}
-            <Link to="/donations" className="group relative px-8 py-4 bg-gradient-to-r from-teal-500 to-teal-600 rounded-full text-white font-semibold text-lg shadow-xl hover:shadow-teal-500/50 transition-all duration-300 hover:scale-105 flex items-center gap-2">
-              <Heart className="w-5 h-5" />
-              Donate Now
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-            
-            {/* FIX: Changed <a> to <Link> */}
-            <Link to="/projects" className="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white font-semibold text-lg hover:bg-white/20 transition-all duration-300 flex items-center gap-2">
-              <Target className="w-5 h-5" />
-              View Projects
-            </Link>
+          {/* Right: logo card */}
+          <div className="order-2 flex justify-center md:justify-end">
+            <div
+              className="bg-white rounded-3xl shadow-brand p-6 max-w-sm w-full"
+              style={{ transform: 'rotate(-1.5deg)' }}
+            >
+              <img
+                src="/images/Fundraisers/sports-forward-logo-full.webp"
+                alt="Sports Forward logo: five children running toward a globe and a rising sun"
+                className="w-full h-auto"
+              />
+            </div>
           </div>
-        </div>
-
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <ChevronDown className="w-8 h-8 text-white/60" />
         </div>
       </section>
 
@@ -128,18 +136,17 @@ const HomePage = () => {
               { icon: '🎯', title: 'PROJECTS', link: '/projects', description: 'Explore our impact across India' },
               { icon: '📝', title: 'SUBMIT YOUR PROJECT', link: '/request-project', description: 'Partner with us to help communities' }
             ].map((item, idx) => (
-              /* FIX: Changed <a> to <Link> */
               <Link 
                 key={idx}
                 to={item.link}
-                className="group relative bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-teal-500/20"
+                className="group relative brand-card p-8 hover:shadow-lg transition-all duration-300"
               >
                 <div className="text-5xl mb-4 group-hover:scale-110 transition-transform">
                   {item.icon}
                 </div>
-                <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
-                <p className="text-gray-400">{item.description}</p>
-                <ArrowRight className="absolute top-8 right-8 w-6 h-6 text-teal-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-2 transition-all" />
+                <h3 className="text-xl font-bold text-brand-navy mb-2">{item.title}</h3>
+                <p className="text-brand-muted">{item.description}</p>
+                <ArrowRight className="absolute top-8 right-8 w-6 h-6 text-brand-green opacity-0 group-hover:opacity-100 group-hover:translate-x-2 transition-all" />
               </Link>
             ))}
           </div>
@@ -147,7 +154,7 @@ const HomePage = () => {
       </section>
 
       {/* Stats Section */}
-      <section id="stats-section" className="py-20 px-6 bg-gradient-to-r from-teal-600/20 to-orange-600/20">
+      <section id="stats-section" className="py-20 px-6 bg-brand-green">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-bold text-center text-white mb-16">
             Our Impact in Numbers
@@ -161,14 +168,55 @@ const HomePage = () => {
               { value: stats.states, label: 'States Reached', icon: '📍', suffix: '' }
             ].map((stat, idx) => (
               <div key={idx} className="text-center group">
-                <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-all duration-300 hover:scale-105">
+                <div className="bg-white rounded-3xl p-8 shadow-brand hover:shadow-lg transition-all duration-300">
                   <div className="text-5xl mb-4 group-hover:scale-110 transition-transform">
                     {stat.icon}
                   </div>
-                  <div className="text-5xl md:text-6xl font-bold text-transparent bg-gradient-to-r from-teal-300 to-orange-300 bg-clip-text mb-2">
+                  <div className="text-5xl md:text-6xl font-bold text-brand-green mb-2">
                     {stat.value}{stat.suffix}
                   </div>
-                  <div className="text-gray-300 font-medium">{stat.label}</div>
+                  <div className="text-brand-muted font-medium">{stat.label}</div>
+                </div>
+              </div>
+            ))}
+
+            <div className="col-span-2 md:col-span-4 text-center group">
+              <div className="bg-white rounded-3xl p-8 shadow-brand hover:shadow-lg transition-all duration-300">
+                <div className="text-5xl mb-4 group-hover:scale-110 transition-transform">
+                  💚
+                </div>
+                <div className="text-5xl md:text-6xl font-bold text-brand-green mb-2">
+                  $5,000
+                </div>
+                <div className="text-brand-muted font-medium">Raised in Our Past Two Fundraisers</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Latest Events Section */}
+      <section className="py-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold text-center text-brand-navy mb-16">
+            See what we've been up to
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {latestEvents.map((event, idx) => (
+              <div key={idx} className="brand-card overflow-hidden">
+                <img
+                  src={event.image}
+                  alt={event.alt}
+                  className="w-full h-64 object-cover"
+                />
+                <div className="p-6">
+                  <h3 className="text-xl font-bold text-brand-navy mb-1">{event.title}</h3>
+                  <p className="text-brand-muted mb-4">{event.date}</p>
+                  <Link to="/fundraisers" className="brand-link font-semibold inline-flex items-center gap-1">
+                    See the photos
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
                 </div>
               </div>
             ))}
@@ -181,7 +229,7 @@ const HomePage = () => {
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="order-2 md:order-1">
-              <div className="bg-gradient-to-br from-teal-500/20 to-orange-500/20 rounded-3xl p-8 backdrop-blur-lg border border-white/10">
+              <div className="brand-card p-8">
                 <img 
                   src="/images/homepage/mission-section.png"
                   alt="School children in Chandala near Ghadchiroli"
@@ -195,18 +243,17 @@ const HomePage = () => {
             </div>
             
             <div className="order-1 md:order-2">
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+              <h2 className="text-4xl md:text-5xl font-bold text-brand-navy mb-6">
                 Our Mission
               </h2>
-              <p className="text-xl text-gray-300 mb-6 leading-relaxed">
+              <p className="text-xl text-brand-muted mb-6 leading-relaxed">
                 Every child deserves a chance to play, learn, and grow. At Sports Forward, we are on a mission to make this dream a reality for underprivileged kids in India.
               </p>
-              <p className="text-lg text-gray-400 mb-8 leading-relaxed">
+              <p className="text-lg text-brand-muted mb-8 leading-relaxed">
                 We believe in the power of sports to transform lives and provide opportunities for a brighter future. Join us in making a difference today!
               </p>
               
-              {/* FIX: Changed <a> to <Link> */}
-              <Link to="/about-us" className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-teal-500 to-teal-600 rounded-full text-white font-semibold hover:shadow-lg hover:shadow-teal-500/50 transition-all duration-300 hover:scale-105">
+              <Link to="/about-us" className="btn-primary">
                 Learn More
                 <ArrowRight className="w-5 h-5" />
               </Link>

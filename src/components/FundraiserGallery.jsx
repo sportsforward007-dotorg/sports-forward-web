@@ -9,14 +9,14 @@ const FundraiserGallery = ({ title, photos }) => {
   return (
     <section className="py-12 px-6">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold text-white mb-6 text-center">
+        <h2 className="text-3xl font-bold text-brand-navy mb-6 text-center">
           {title}
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {photos.map((photo, idx) => (
             <div key={idx} className="flex flex-col">
-              <div className="group relative rounded-3xl overflow-hidden aspect-[4/3] hover:scale-[1.02] transition-transform duration-300">
+              <div className="group relative rounded-3xl overflow-hidden aspect-[4/3] hover:scale-[1.02] transition-transform duration-300 shadow-brand">
                 <img
                   src={photo.src}
                   alt={photo.alt}
@@ -28,7 +28,7 @@ const FundraiserGallery = ({ title, photos }) => {
                 </div>
               </div>
               {photo.caption && (
-                <p className="mt-3 text-sm text-gray-300 text-center">
+                <p className="mt-3 text-sm text-brand-muted text-center">
                   {photo.caption}
                 </p>
               )}

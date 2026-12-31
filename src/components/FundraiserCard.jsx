@@ -19,7 +19,7 @@ const FundraiserCard = ({
   ctaText,
 }) => {
   return (
-    <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl overflow-hidden">
+    <div className="brand-card overflow-hidden">
       {mainPhotoMode === 'natural' ? (
         <img
           src={mainPhoto.src}
@@ -37,7 +37,7 @@ const FundraiserCard = ({
       )}
 
       <div className="p-8 md:p-12">
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+        <h2 className="text-3xl md:text-4xl font-bold text-brand-navy mb-6">
           {title}
         </h2>
 
@@ -47,27 +47,27 @@ const FundraiserCard = ({
             return (
               <div
                 key={idx}
-                className={`flex items-center gap-4 p-4 bg-white/5 rounded-xl border border-white/10${detail.fullWidth ? ' sm:col-span-2' : ''}`}
+                className={`flex items-center gap-4 p-4 bg-brand-bg rounded-xl border border-brand-border${detail.fullWidth ? ' sm:col-span-2' : ''}`}
               >
-                <div className="w-12 h-12 bg-teal-500/20 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Icon className="w-6 h-6 text-teal-400" />
+                <div className={`w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 ${detail.isAmount ? 'bg-brand-orange/15' : 'bg-brand-green/15'}`}>
+                  <Icon className={`w-6 h-6 ${detail.isAmount ? 'text-brand-orange' : 'text-brand-green'}`} />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-400">{detail.label}</p>
-                  <p className="text-white font-semibold">{detail.value}</p>
+                  <p className="text-sm text-brand-muted">{detail.label}</p>
+                  <p className="text-brand-navy font-semibold">{detail.value}</p>
                 </div>
               </div>
             );
           })}
         </div>
 
-        <p className="text-lg text-gray-300 leading-relaxed mb-8">
+        <p className="text-lg text-brand-muted leading-relaxed mb-8">
           {description}
         </p>
 
         <Link
           to={ctaTo}
-          className="w-full md:w-auto inline-flex px-8 py-3 bg-gradient-to-r from-teal-500 to-orange-500 rounded-full text-white font-semibold hover:shadow-lg hover:shadow-teal-500/50 transition-all duration-300 hover:scale-105 items-center justify-center gap-2"
+          className="btn-donate w-full md:w-auto"
         >
           {ctaText}
           <ArrowRight className="w-5 h-5" />
@@ -78,3 +78,4 @@ const FundraiserCard = ({
 };
 
 export default FundraiserCard;
+

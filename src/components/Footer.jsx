@@ -3,21 +3,23 @@ import { Link } from 'react-router-dom';
 
 const Footer = () => {
   return (
-    <footer className="py-12 px-6 bg-black/30 backdrop-blur-lg border-t border-white/10">
+    <footer className="py-12 px-6 bg-brand-navy border-t border-brand-navy">
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           {/* Brand Section */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-gradient-to-br from-teal-400 to-orange-400 rounded-full flex items-center justify-center text-2xl">
-                🏆
-              </div>
+              <img
+                src="/images/Fundraisers/sports-forward-icon.png"
+                alt=""
+                className="w-12 h-12"
+              />
               <div>
                 <h3 className="text-white font-bold text-lg">Sports Forward</h3>
-                <p className="text-gray-400 text-sm">501(c)(3) Inc.</p>
+                <p className="text-brand-on-dark text-sm">501(c)(3) Inc.</p>
               </div>
             </div>
-            <p className="text-gray-400 text-sm">
+            <p className="text-brand-on-dark text-sm">
               Empowering underprivileged children across India through sports.
             </p>
           </div>
@@ -26,22 +28,22 @@ const Footer = () => {
           <div>
             <h4 className="text-white font-semibold mb-3">Quick Links</h4>
             <div className="space-y-2">
-              <Link to="/about-us" className="block text-gray-400 hover:text-teal-400 transition-colors">
+              <Link to="/about-us" className="block text-brand-on-dark hover:underline transition-colors">
                 About Us
               </Link>
-              <Link to="/projects" className="block text-gray-400 hover:text-teal-400 transition-colors">
+              <Link to="/projects" className="block text-brand-on-dark hover:underline transition-colors">
                 Projects
               </Link>
-              <Link to="/our-team" className="block text-gray-400 hover:text-teal-400 transition-colors">
+              <Link to="/our-team" className="block text-brand-on-dark hover:underline transition-colors">
                 Our Team
               </Link>
-              <Link to="/our-story" className="block text-gray-400 hover:text-teal-400 transition-colors">
+              <Link to="/our-story" className="block text-brand-on-dark hover:underline transition-colors">
                 Our Story
               </Link>
-              <Link to="/fundraisers" className="block text-gray-400 hover:text-teal-400 transition-colors">
+              <Link to="/fundraisers" className="block text-brand-on-dark hover:underline transition-colors">
                 Fundraisers
               </Link>
-              <Link to="/donations" className="block text-gray-400 hover:text-teal-400 transition-colors">
+              <Link to="/donations" className="block text-brand-on-dark hover:underline transition-colors">
                 Donate
               </Link>
             </div>
@@ -52,7 +54,7 @@ const Footer = () => {
             <h4 className="text-white font-semibold mb-3">Contact</h4>
             <a 
               href="mailto:sportsforwardfoundation@gmail.com" 
-              className="text-gray-400 hover:text-teal-400 transition-colors break-all"
+              className="text-brand-on-dark hover:underline transition-colors break-all"
             >
               sportsforwardfoundation@gmail.com
             </a>
@@ -60,7 +62,7 @@ const Footer = () => {
         </div>
         
         {/* Copyright Section */}
-        <div className="border-t border-white/10 pt-8 text-center text-gray-400 text-sm">
+        <div className="border-t border-white/10 pt-8 text-center text-brand-on-dark text-sm">
           <p>© {new Date().getFullYear()} Sports Forward Foundation. All rights reserved.</p>
         </div>
       </div>

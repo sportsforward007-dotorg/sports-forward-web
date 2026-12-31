@@ -4,15 +4,8 @@ import { Menu, X, Heart } from 'lucide-react';
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const currentPath = location.pathname;
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   // Close mobile menu when route changes
   useEffect(() => {
@@ -29,17 +22,16 @@ const Navigation = () => {
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      scrolled ? 'bg-black/40 backdrop-blur-lg shadow-xl' : 'bg-black/20 backdrop-blur-md'
-    } border-b border-white/10`}>
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-brand-border">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-12 h-12 bg-gradient-to-br from-teal-400 to-orange-400 rounded-full flex items-center justify-center transition-transform group-hover:scale-110">
-              <span className="text-2xl">🏆</span>
-            </div>
-            <span className="text-white font-bold text-xl hidden sm:block">Sports Forward</span>
+            <img
+              src="/images/Fundraisers/sports-forward-logo-wordmark.webp"
+              alt="Sports Forward home"
+              className="h-10 sm:h-[46px] w-auto"
+            />
           </Link>
 
           {/* Desktop Navigation */}
@@ -48,19 +40,16 @@ const Navigation = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`font-semibold transition-all duration-300 ${
+                className={`font-semibold transition-all duration-300 pb-1 ${
                   currentPath === link.path
-                    ? 'text-white border-b-2 border-teal-400'
-                    : 'text-gray-300 hover:text-white hover:scale-105'
+                    ? 'text-brand-green border-b-2 border-brand-yellow'
+                    : 'text-brand-navy hover:text-brand-green'
                 }`}
               >
                 {link.name}
               </Link>
             ))}
-            <Link
-              to="/donations"
-              className="flex items-center gap-2 px-6 py-2 bg-gradient-to-r from-teal-500 to-teal-600 rounded-full text-white font-semibold hover:shadow-lg hover:shadow-teal-500/50 transition-all duration-300 hover:scale-105"
-            >
+            <Link to="/donations" className="btn-donate px-6 py-2">
               <Heart className="w-4 h-4" />
               DONATE
             </Link>
@@ -69,15 +58,16 @@ const Navigation = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-white p-2 hover:bg-white/10 rounded-lg transition-colors"
+            className="md:hidden text-brand-navy p-2 hover:bg-brand-bg rounded-lg transition-colors"
             aria-label="Toggle menu"
+            aria-expanded={isOpen}
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
 
         {/* Mobile Navigation */}
-        <div className={`md:hidden transition-all duration-300 overflow-hidden ${
+        <div className={`md:hidden bg-white transition-all duration-300 overflow-hidden ${
           isOpen ? 'max-h-96 pb-6' : 'max-h-0'
         }`}>
           <div className="space-y-3 mt-3">
@@ -87,20 +77,21 @@ const Navigation = () => {
                 to={link.path}
                 className={`block py-3 px-4 rounded-lg transition-all ${
                   currentPath === link.path
-                    ? 'text-white bg-teal-500/20 border-l-4 border-teal-400'
-                    : 'text-gray-300 hover:text-white hover:bg-white/5'
+                    ? 'text-brand-green bg-brand-bg border-l-4 border-brand-yellow'
+                    : 'text-brand-navy hover:bg-brand-bg'
                 }`}
                 onClick={() => setIsOpen(false)}
               >
                 {link.name}
               </Link>
             ))}
-            <Link 
-              to="/donations" 
-              className="block mt-4 px-6 py-3 bg-gradient-to-r from-teal-500 to-teal-600 rounded-full text-white font-semibold text-center"
+            <Link
+              to="/donations"
+              className="btn-donate w-full mt-4"
               onClick={() => setIsOpen(false)}
             >
-              ❤️ DONATE
+              <Heart className="w-4 h-4" />
+              DONATE
             </Link>
           </div>
         </div>

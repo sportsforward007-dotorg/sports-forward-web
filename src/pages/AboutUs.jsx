@@ -34,21 +34,15 @@ const AboutPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-teal-900 to-slate-900">
+    <div className="min-h-screen bg-brand-bg">
       {/* Hero Section */}
       <Navigation />
-      <section className="relative py-24 px-6 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-teal-600/20 to-orange-600/20" />
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl animate-pulse" />
-        </div>
-        
+      <section className="relative py-24 px-6 overflow-hidden bg-brand-green">
         <div className="relative z-10 max-w-7xl mx-auto text-center">
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-teal-300 via-white to-orange-300 bg-clip-text text-transparent">
+          <h1 className="text-5xl md:text-7xl font-bold mb-6 text-white">
             About Us
           </h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-brand-on-dark max-w-3xl mx-auto leading-relaxed">
             Sports Forward is a dedicated non-profit organization that focuses on promoting sports and physical activity among underprivileged kids in India.
           </p>
         </div>
@@ -57,14 +51,14 @@ const AboutPage = () => {
       {/* Mission Statement */}
       <section className="py-20 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="bg-gradient-to-br from-teal-600/20 to-orange-600/20 backdrop-blur-lg border border-white/10 rounded-3xl p-12 md:p-16 text-center">
-            <div className="w-20 h-20 mx-auto mb-8 bg-gradient-to-br from-teal-400 to-orange-400 rounded-full flex items-center justify-center">
+          <div className="brand-card p-12 md:p-16 text-center">
+            <div className="w-20 h-20 mx-auto mb-8 bg-brand-green rounded-full flex items-center justify-center">
               <Heart className="w-10 h-10 text-white" />
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold text-brand-navy mb-6">
               Our Belief
             </h2>
-            <p className="text-xl text-gray-200 leading-relaxed max-w-4xl mx-auto">
+            <p className="text-xl text-brand-muted leading-relaxed max-w-4xl mx-auto">
               We understand that sports can be a vehicle for change, offering a way out of adversity and a path toward a better life. Through the power of play, we're building brighter futures for children across India.
             </p>
           </div>
@@ -75,10 +69,10 @@ const AboutPage = () => {
       <section className="py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            <h2 className="text-4xl md:text-5xl font-bold text-brand-navy mb-4">
               What We Do
             </h2>
-            <p className="text-xl text-gray-400">
+            <p className="text-xl text-brand-muted">
               Creating lasting impact through three core pillars
             </p>
           </div>
@@ -87,15 +81,15 @@ const AboutPage = () => {
             {features.map((feature, idx) => (
               <div
                 key={idx}
-                className="group bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-teal-500/20"
+                className="group brand-card p-8 hover:shadow-lg transition-all duration-500"
               >
-                <div className="w-16 h-16 mb-6 bg-gradient-to-br from-teal-500 to-orange-500 rounded-2xl flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300">
+                <div className="w-16 h-16 mb-6 bg-brand-green/15 rounded-2xl flex items-center justify-center text-brand-green group-hover:scale-110 transition-transform duration-300">
                   {feature.icon}
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-teal-300 transition-colors">
+                <h3 className="text-2xl font-bold text-brand-navy mb-4">
                   {feature.title}
                 </h3>
-                <p className="text-gray-300 leading-relaxed">
+                <p className="text-brand-muted leading-relaxed">
                   {feature.description}
                 </p>
               </div>
@@ -105,13 +99,13 @@ const AboutPage = () => {
       </section>
 
       {/* Values Section */}
-      <section className="py-20 px-6 bg-gradient-to-r from-teal-600/10 to-orange-600/10">
+      <section className="py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            <h2 className="text-4xl md:text-5xl font-bold text-brand-navy mb-4">
               Our Values
             </h2>
-            <p className="text-xl text-gray-400">
+            <p className="text-xl text-brand-muted">
               The principles that guide everything we do
             </p>
           </div>
@@ -120,11 +114,11 @@ const AboutPage = () => {
             {values.map((value, idx) => (
               <div
                 key={idx}
-                className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-6 text-center hover:bg-white/10 transition-all duration-300 hover:scale-105"
+                className="brand-card p-6 text-center hover:shadow-lg transition-all duration-300"
               >
                 <div className="text-5xl mb-4">{value.icon}</div>
-                <h3 className="text-xl font-bold text-white mb-2">{value.title}</h3>
-                <p className="text-gray-400 text-sm">{value.description}</p>
+                <h3 className="text-xl font-bold text-brand-navy mb-2">{value.title}</h3>
+                <p className="text-brand-muted text-sm">{value.description}</p>
               </div>
             ))}
           </div>
@@ -136,18 +130,18 @@ const AboutPage = () => {
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+              <h2 className="text-4xl md:text-5xl font-bold text-brand-navy mb-6">
                 Making Dreams Reality
               </h2>
-              <p className="text-xl text-gray-300 mb-6 leading-relaxed">
+              <p className="text-xl text-brand-muted mb-6 leading-relaxed">
                 Every project we undertake transforms lives. From building sports facilities in remote villages to providing equipment to schools that never had access, we're creating opportunities for children to discover their potential.
               </p>
-              <p className="text-lg text-gray-400 mb-8 leading-relaxed">
+              <p className="text-lg text-brand-muted mb-8 leading-relaxed">
                 Through sports, children learn teamwork, discipline, leadership, and resilience - skills that will serve them throughout their lives.
               </p>
               <a
                 href="/projects"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-teal-500 to-teal-600 rounded-full text-white font-semibold hover:shadow-lg hover:shadow-teal-500/50 transition-all duration-300 hover:scale-105"
+                className="btn-primary"
               >
                 See Our Impact
                 <ArrowRight className="w-5 h-5" />
@@ -155,28 +149,28 @@ const AboutPage = () => {
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-gradient-to-br from-teal-500/20 to-orange-500/20 rounded-2xl p-6 backdrop-blur-lg border border-white/10 aspect-square flex items-center justify-center">
+              <div className="brand-card p-6 aspect-square flex items-center justify-center">
                 <div className="text-center">
                   <div className="text-5xl mb-2">🏀</div>
-                  <p className="text-gray-400 text-sm">Basketball Courts</p>
+                  <p className="text-brand-muted text-sm">Basketball Courts</p>
                 </div>
               </div>
-              <div className="bg-gradient-to-br from-orange-500/20 to-teal-500/20 rounded-2xl p-6 backdrop-blur-lg border border-white/10 aspect-square flex items-center justify-center">
+              <div className="brand-card p-6 aspect-square flex items-center justify-center">
                 <div className="text-center">
                   <div className="text-5xl mb-2">⚽</div>
-                  <p className="text-gray-400 text-sm">Soccer Equipment</p>
+                  <p className="text-brand-muted text-sm">Soccer Equipment</p>
                 </div>
               </div>
-              <div className="bg-gradient-to-br from-orange-500/20 to-teal-500/20 rounded-2xl p-6 backdrop-blur-lg border border-white/10 aspect-square flex items-center justify-center">
+              <div className="brand-card p-6 aspect-square flex items-center justify-center">
                 <div className="text-center">
                   <div className="text-5xl mb-2">♟️</div>
-                  <p className="text-gray-400 text-sm">Chess Programs</p>
+                  <p className="text-brand-muted text-sm">Chess Programs</p>
                 </div>
               </div>
-              <div className="bg-gradient-to-br from-teal-500/20 to-orange-500/20 rounded-2xl p-6 backdrop-blur-lg border border-white/10 aspect-square flex items-center justify-center">
+              <div className="brand-card p-6 aspect-square flex items-center justify-center">
                 <div className="text-center">
                   <div className="text-5xl mb-2">🎯</div>
-                  <p className="text-gray-400 text-sm">Archery Training</p>
+                  <p className="text-brand-muted text-sm">Archery Training</p>
                 </div>
               </div>
             </div>
@@ -188,45 +182,45 @@ const AboutPage = () => {
       <section className="py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            <h2 className="text-4xl md:text-5xl font-bold text-brand-navy mb-4">
               How You Can Help
             </h2>
-            <p className="text-xl text-gray-400">
+            <p className="text-xl text-brand-muted">
               Join us in creating positive change
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-gradient-to-br from-teal-600/20 to-orange-600/20 backdrop-blur-lg border border-white/10 rounded-3xl p-10 hover:scale-105 transition-all duration-300">
-              <div className="w-16 h-16 mb-6 bg-gradient-to-br from-teal-500 to-orange-500 rounded-full flex items-center justify-center">
+            <div className="bg-brand-green rounded-3xl p-10">
+              <div className="w-16 h-16 mb-6 bg-white/15 rounded-full flex items-center justify-center">
                 <Heart className="w-8 h-8 text-white" />
               </div>
               <h3 className="text-3xl font-bold text-white mb-4">Donate</h3>
-              <p className="text-gray-300 mb-6 leading-relaxed">
+              <p className="text-brand-on-dark mb-6 leading-relaxed">
                 Your support can make a real impact. Help us provide sports equipment and opportunities to more children in need.
               </p>
               <Link
                 to="/donations"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-teal-500 to-teal-600 rounded-full text-white font-semibold hover:shadow-lg hover:shadow-teal-500/50 transition-all duration-300"
+                className="btn-donate"
               >
                 Donate Now
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </div>
 
-            <div className="bg-gradient-to-br from-orange-600/20 to-teal-600/20 backdrop-blur-lg border border-white/10 rounded-3xl p-10 hover:scale-105 transition-all duration-300">
-              <div className="w-16 h-16 mb-6 bg-gradient-to-br from-orange-500 to-teal-500 rounded-full flex items-center justify-center">
+            <div className="bg-brand-green rounded-3xl p-10">
+              <div className="w-16 h-16 mb-6 bg-white/15 rounded-full flex items-center justify-center">
                 <Users className="w-8 h-8 text-white" />
               </div>
               <h3 className="text-3xl font-bold text-white mb-4">Spread the Word</h3>
-              <p className="text-gray-300 mb-6 leading-relaxed">
+              <p className="text-brand-on-dark mb-6 leading-relaxed">
                 Share our mission with your friends, family, and social networks. Together, we can create a movement for change.
               </p>
               <div className="flex gap-3">
-                <button className="px-4 py-2 bg-white/10 border border-white/20 rounded-lg text-white hover:bg-white/20 transition-all">
+                <button className="btn-secondary-on-dark px-4 py-2">
                   Share
                 </button>
-                <button className="px-4 py-2 bg-white/10 border border-white/20 rounded-lg text-white hover:bg-white/20 transition-all">
+                <button className="btn-secondary-on-dark px-4 py-2">
                   Follow
                 </button>
               </div>

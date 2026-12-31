@@ -81,7 +81,8 @@ const FundraisersPage = () => {
       icon: DollarSign,
       label: 'Raised',
       value: '$2,000',
-      fullWidth: true
+      fullWidth: true,
+      isAmount: true
     }
   ];
 
@@ -127,26 +128,26 @@ const FundraisersPage = () => {
       icon: DollarSign,
       label: 'Raised',
       value: '$3,000',
-      fullWidth: true
+      fullWidth: true,
+      isAmount: true
     }
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-teal-900 to-slate-900">
+    <div className="min-h-screen bg-brand-bg">
       <Navigation />
 
       {/* Hero Section */}
-      <section className="relative py-16 px-6 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-teal-600/20 to-orange-600/20" />
+      <section className="relative py-16 px-6 overflow-hidden bg-brand-green">
         <div className="relative z-10 max-w-5xl mx-auto text-center">
-          <div className="mb-6 inline-flex items-center gap-2 px-4 py-2 bg-orange-500/20 text-orange-300 rounded-full border border-orange-500/30">
+          <div className="mb-6 inline-flex items-center gap-2 px-4 py-2 bg-white/15 text-white rounded-full border border-white/30">
             <Heart className="w-4 h-4" />
             <span className="text-sm font-semibold">Past Fundraisers</span>
           </div>
-          <h1 className="text-5xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-teal-300 via-white to-orange-300 bg-clip-text text-transparent">
+          <h1 className="text-5xl md:text-6xl font-bold mb-4 text-white">
             Fundraisers
           </h1>
-          <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg text-brand-on-dark max-w-2xl mx-auto leading-relaxed">
             Community-driven events that bring people together to fund sports programs
             for underprivileged children.
           </p>
@@ -196,23 +197,23 @@ const FundraisersPage = () => {
       {/* CTA Section */}
       <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="bg-gradient-to-r from-teal-600/20 to-orange-600/20 backdrop-blur-lg border border-white/10 rounded-3xl p-10 md:p-12">
+          <div className="bg-brand-green rounded-3xl p-10 md:p-12">
             <h2 className="text-3xl font-bold text-white mb-4">
               Ready to Make an Impact?
             </h2>
-            <p className="text-lg text-gray-300 mb-8">
+            <p className="text-lg text-brand-on-dark mb-8">
               Join our next fundraiser and be part of something bigger.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 to="/donations"
-                className="px-8 py-4 bg-gradient-to-r from-teal-500 to-teal-600 rounded-full text-white font-semibold hover:shadow-lg hover:shadow-teal-500/50 transition-all duration-300 hover:scale-105"
+                className="btn-donate"
               >
                 Donate Now
               </Link>
               <a
                 href="mailto:sportsforwardfoundation@gmail.com"
-                className="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white font-semibold hover:bg-white/20 transition-all duration-300"
+                className="btn-secondary-on-dark"
               >
                 Contact Us
               </a>
